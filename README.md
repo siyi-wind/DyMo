@@ -28,6 +28,8 @@ If you find this repository helpful, please consider giving it a :star:.
 
 [**2026-02-11**] Upload model weights to Hugging Face. 
 
+[**2026-12-07**] The data splitting code has been released.
+
 ## Our Multimodal Learning Research Line
 This repository is part of our research line on multimodal learning.
 
@@ -64,7 +66,7 @@ We conduct experiments on five multimodal datasets with diverse modality combina
 |-----------|----------------------------------------------|-----------|----------------------|----------|--------|--------|--------|
 | PolyMNIST | Digit                                        | 5         | RGB image            | 60,000   | 3,000  | 7,000  | 10     |
 | MST       | Digit                                        | 3         | RGB image, Text      | 1,121,360| 60,000 | 140,000| 10     |
-| CelebA    | Face attribute                               | 2         | RGB image, Text      | 162,770  | 19,962 | 19,867 | 2      |
+| CelebA    | Face attribute                               | 2         | RGB image, Text      | 162,770  | 19,867 | 19,962 | 2      |
 | DVM       | Car model                                    | 2         | RGB image, Table     | 70,565   | 17,642 | 88,207 | 283    |
 | UKBB      | Coronary artery disease (CAD)                | 2         | MR image, Table      | 3,482    | 6,510  | 3,617  | 2      |
 | UKBB      | Myocardial infarction                        | 2         | MR image, Table      | 1,552    | 6,510  | 3,617  | 2      |
@@ -77,6 +79,8 @@ We conduct experiments on five multimodal datasets with diverse modality combina
 
 ### 2.2 Data Pre-processing
 For UKBB and DVM, we conduct the same preprocessing pipelines as in [siyi-wind/TIP](https://github.com/siyi-wind/TIP).
+
+Data preparation notebooks are provided in [data_split](./data_split). For PolyMNIST and MST, we retain the original training sets and split the original test sets into validation and test subsets using a 3:7 ratio. For CelebA, we retain the original validation and test partitions and construct a class-balanced training subset based on the `Blond_Hair` attribute.
 
 ### 2.3 Modality Reconstructor Preparation
 We evaluate DyMo with five modality recovery methods: MoPoE, MMVAE++, CMVAE, TIP, and Iterative Multivariate Imputer (IMI). 
